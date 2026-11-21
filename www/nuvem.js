@@ -28,7 +28,7 @@
       location.hash = "#inicio"; location.reload();
     },
   }, window.NUVEM_APP || {});
-  const TITULO = C.titulo || "Edital em Dia";
+  const TITULO = C.titulo || "Copiloto";
   const H48 = 48 * 3600e3;                 // sem acessar por mais que isso: pede o PIN de novo
   let est = { token: "", base: null, sujo: false, palavra: "", ultimo: 0 };
   try { Object.assign(est, JSON.parse(localStorage.getItem(LS)) || {}); } catch (e) {}

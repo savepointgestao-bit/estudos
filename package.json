@@ -2,7 +2,7 @@
   "name": "edital-em-dia",
   "version": "1.0.0",
   "private": true,
-  "description": "Edital em Dia: app de estudos para a EAOAP da FAB",
+  "description": "Copiloto: app de estudos para a EAOAP da FAB",
   "scripts": {
     "android:criar": "npx cap add android && node scripts/permissoes.js && npx @capacitor/assets generate --android && npx cap sync android",
     "android:atualizar": "npx cap sync android",

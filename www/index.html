@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8fd0ff">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 html{-webkit-text-size-adjust:100%;color-scheme:light}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -11,11 +15,7 @@ body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif
 img{max-width:100%}
 [hidden]{display:none!important}
 </style>
-<title>Edital em Dia</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="alternate icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Copiloto</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -711,6 +711,238 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .copias{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .copias li{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-family:var(--f-mono)}
 .copias .ghost{font-family:var(--f-body)}
+
+/* ===== Tema colorido: fundo branco ou preto conforme o aparelho ===== */
+:root{--bg:#ffffff;--surface:#ffffff;--ink:#16161d;--muted:#6b6b7b;--line:#e6e6ee;--track:#f0f0f5;--gl:#ededf3;--hover:#f8f8fb;--selbg:#fffbea;
+  --accent:#3b5bfd;--on-accent:#ffffff;--mark:#ffc531;--mark-ink:#1d1a10;--ok:#16a34a;--danger:#ef4444;--sim:#f97316;--rev:#a855f7;--lem:#0891b2;
+  --sky:#e3f2ff;--sky-ink:#0b2a4a;
+  --w0:#ec4899;--w1:#f97316;--w2:#d9a400;--w3:#16a34a;--w4:#0d9488;--w5:#3b82f6;--w6:#8b5cf6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#000000;--surface:#101014;--ink:#f4f4f6;--muted:#9c9cad;--line:#26262f;--track:#1c1c23;--gl:#1c1c22;--hover:#17171c;--selbg:#221d0c;
+  --accent:#7d93ff;--on-accent:#0a0a12;--mark:#ffd046;--ok:#4ade80;--danger:#f87171;--sim:#fb923c;--rev:#c084fc;--lem:#22d3ee;--sky:#0c2238;--sky-ink:#dceeff;
+  --w0:#f472b6;--w1:#fb923c;--w2:#facc15;--w3:#4ade80;--w4:#2dd4bf;--w5:#60a5fa;--w6:#a78bfa;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--surface:#101014;--ink:#f4f4f6;--muted:#9c9cad;--line:#26262f;--track:#1c1c23;--gl:#1c1c22;--hover:#17171c;--selbg:#221d0c;
+  --accent:#7d93ff;--on-accent:#0a0a12;--mark:#ffd046;--ok:#4ade80;--danger:#f87171;--sim:#fb923c;--rev:#c084fc;--lem:#22d3ee;--sky:#0c2238;--sky-ink:#dceeff;
+  --w0:#f472b6;--w1:#fb923c;--w2:#facc15;--w3:#4ade80;--w4:#2dd4bf;--w5:#60a5fa;--w6:#a78bfa;color-scheme:dark}
+/* cada dia da semana tem sua cor */
+.wgrid .wcol:nth-child(1),.mgrid .day:nth-child(7n+1),#calGrid>.wd:nth-child(1){--wd:var(--w0)}
+.wgrid .wcol:nth-child(2),.mgrid .day:nth-child(7n+2),#calGrid>.wd:nth-child(2){--wd:var(--w1)}
+.wgrid .wcol:nth-child(3),.mgrid .day:nth-child(7n+3),#calGrid>.wd:nth-child(3){--wd:var(--w2)}
+.wgrid .wcol:nth-child(4),.mgrid .day:nth-child(7n+4),#calGrid>.wd:nth-child(4){--wd:var(--w3)}
+.wgrid .wcol:nth-child(5),.mgrid .day:nth-child(7n+5),#calGrid>.wd:nth-child(5){--wd:var(--w4)}
+.wgrid .wcol:nth-child(6),.mgrid .day:nth-child(7n+6),#calGrid>.wd:nth-child(6){--wd:var(--w5)}
+.wgrid .wcol:nth-child(7),.mgrid .day:nth-child(7n+7),#calGrid>.wd:nth-child(7){--wd:var(--w6)}
+#calGrid>.wd,.wdh small{color:var(--wd);font-weight:700}
+.wdh b,.dnum{color:var(--wd);background:color-mix(in srgb,var(--wd) 14%,transparent);border-radius:10px}
+.wdh b{min-width:34px;text-align:center}
+.wcol.today .wdh b,.day.today .dnum{background:var(--wd);color:#fff}
+.wcol.sel,.day.sel{background:color-mix(in srgb,var(--wd) 7%,var(--surface));box-shadow:inset 0 0 0 2px var(--wd)}
+.wcol:hover,.day:hover{background:color-mix(in srgb,var(--wd) 5%,var(--surface))}
+.day.out{background:var(--bg)}
+.cal-title{text-transform:capitalize}
+.cal,.mat,.deck,.fc-form:not(.flat),.stats>div,.medal,.red-item,.flash,.folha{border-color:var(--line)}
+/* abas coloridas */
+.tab[data-tab="home"]{--tc:var(--w5)} .tab[data-tab="flashcards"]{--tc:var(--w4)} .tab[data-tab="redacao"]{--tc:var(--w1)} .tab[data-tab="evolucao"]{--tc:var(--w3)} .tab[data-tab="conquistas"]{--tc:var(--w6)}
+.tab svg{color:var(--tc)}
+.tab[aria-current="page"]{color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,transparent)}
+/* quadros de topo de cada aba */
+.hero{background:var(--sky);color:var(--sky-ink)}
+#viewFlash .hero{background:color-mix(in srgb,var(--w4) 15%,var(--surface));color:var(--ink)}
+#viewRed .hero{background:color-mix(in srgb,var(--w1) 15%,var(--surface));color:var(--ink)}
+#viewConq .hero{background:color-mix(in srgb,var(--w6) 15%,var(--surface));color:var(--ink)}
+.hero .bar{background:color-mix(in srgb,currentColor 14%,transparent)}
+.home .hero .bar>i{background:var(--accent)}
+#viewConq .hero .bar>i{background:var(--w6)}
+.hero .date input{border-color:color-mix(in srgb,currentColor 30%,transparent)}
+/* números coloridos */
+.stats>div:nth-child(1) b{color:var(--w5)} .stats>div:nth-child(2) b{color:var(--w1)} .stats>div:nth-child(3) b{color:var(--w3)} .stats>div:nth-child(4) b{color:var(--w6)}
+.mat .mat-pct{color:var(--cf)}
+.mat .mat-bar>i:not(.done){background:var(--cf)}
+.mat .sw-dot{background:var(--cf);box-shadow:none}
+.sd-ico{color:var(--w1)}
+.sd-txt h1{background:linear-gradient(90deg,var(--w0),var(--w1) 35%,var(--w5) 75%,var(--w6));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sd-nome{color:inherit;-webkit-text-fill-color:transparent;background:inherit;-webkit-background-clip:text;background-clip:text}
+.reta{border-color:var(--danger)}
+.cad-fab{background:color-mix(in srgb,var(--w5) 18%,var(--surface))}
+.cad-fab,.cad-balao,.cad-panel{border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.cad-fab:active{box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.cad-balao::before{display:none}
+.cad-head{border-bottom:1px solid var(--line)}
+.cad-badge{border:2px solid var(--surface)}
+.cb-b{border:1px solid var(--line)}
+.cb-av{border:1px solid var(--line)}
+.cb-btn,.cb-chip,.cad-form input{border:1px solid var(--line)}
+.cb-btn{border-color:transparent}
+.toast{box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+/* Flashcards coloridos */
+.deck{background:color-mix(in srgb,var(--cb) 55%,var(--surface));border-color:color-mix(in srgb,var(--cf) 30%,var(--line))}
+.deck .sw-dot{background:var(--cf);box-shadow:none}
+.deck .btn{background:var(--cf);color:var(--surface)}
+.deck .btn:disabled{background:color-mix(in srgb,var(--cf) 35%,var(--surface));opacity:1}
+.deck .counts .due b{color:var(--cf)}
+.deck .counts{color:color-mix(in srgb,var(--cf) 55%,var(--muted))}
+.deck .cardlist{border-top-color:color-mix(in srgb,var(--cf) 25%,var(--line))}
+.deck .cardlist li{border-bottom-color:color-mix(in srgb,var(--cf) 18%,var(--line))}
+.flash{background:var(--cb);border-color:color-mix(in srgb,var(--cf) 35%,var(--line));box-shadow:0 6px 0 -2px color-mix(in srgb,var(--cf) 40%,var(--line)),0 12px 0 -5px var(--cb)}
+.flash .lbl{color:var(--cf)}
+.flash .q{color:var(--ink)}
+.flash hr{border-top-color:color-mix(in srgb,var(--cf) 40%,transparent)}
+#viewFlash .hero{background:linear-gradient(120deg,color-mix(in srgb,var(--w4) 22%,var(--surface)),color-mix(in srgb,var(--w5) 20%,var(--surface)) 60%,color-mix(in srgb,var(--w6) 18%,var(--surface)))}
+#viewFlash .fc-big{color:var(--w4)}
+#viewFlash .fc-form{background:color-mix(in srgb,var(--w5) 7%,var(--surface))}
+#viewFlash .section-head h2{color:var(--w4)}
+.grade.g3{background:var(--w5);color:#fff}
+/* quadro do concurso colorido */
+.home .hero{background:linear-gradient(115deg,color-mix(in srgb,var(--w0) 20%,var(--surface)),color-mix(in srgb,var(--w1) 20%,var(--surface)) 28%,color-mix(in srgb,var(--w2) 22%,var(--surface)) 50%,color-mix(in srgb,var(--w3) 20%,var(--surface)) 72%,color-mix(in srgb,var(--w5) 22%,var(--surface)));color:var(--ink)}
+.home .hero .big{color:var(--w6)}
+.home .hero .bar{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.home .hero .bar>i{background:linear-gradient(90deg,var(--w0),var(--w1),var(--w5))}
+.home .hero .date input{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+
+/* Conquistas coloridas */
+#viewConq .hero{background:linear-gradient(120deg,color-mix(in srgb,var(--w6) 24%,var(--surface)),color-mix(in srgb,var(--w0) 20%,var(--surface)) 55%,color-mix(in srgb,var(--w1) 22%,var(--surface)))}
+#viewConq .patente{color:var(--w6)}
+#viewConq .hero .big{color:var(--w0)}
+#viewConq .hero .bar>i{background:linear-gradient(90deg,var(--w6),var(--w0),var(--w1))}
+#viewConq .stats>div:nth-child(1){--sc:var(--w5)} #viewConq .stats>div:nth-child(2){--sc:var(--w1)} #viewConq .stats>div:nth-child(3){--sc:var(--w3)} #viewConq .stats>div:nth-child(4){--sc:var(--w6)}
+#viewConq .stats>div{background:color-mix(in srgb,var(--sc) 11%,var(--surface));border-color:color-mix(in srgb,var(--sc) 30%,var(--line))}
+#viewConq .stats>div b{color:var(--sc)}
+.wk i{background:color-mix(in srgb,var(--wd) 10%,var(--track))}
+.wk i.lv1{background:color-mix(in srgb,var(--wd) 35%,var(--surface))}
+.wk i.lv2{background:color-mix(in srgb,var(--wd) 65%,var(--surface))}
+.wk i.lv3{background:var(--wd)}
+.wk span{color:var(--wd);font-weight:700}
+.medals .medal:nth-child(7n+1){--mc:var(--w0)} .medals .medal:nth-child(7n+2){--mc:var(--w1)} .medals .medal:nth-child(7n+3){--mc:var(--w2)} .medals .medal:nth-child(7n+4){--mc:var(--w3)}
+.medals .medal:nth-child(7n+5){--mc:var(--w4)} .medals .medal:nth-child(7n+6){--mc:var(--w5)} .medals .medal:nth-child(7n+7){--mc:var(--w6)}
+.medal{border-color:color-mix(in srgb,var(--mc) 22%,var(--line))}
+.medal .mat-bar{background:color-mix(in srgb,var(--mc) 14%,var(--track))}
+.medal .mat-bar>i{background:var(--mc)}
+.medal:not(.on) small{color:var(--mc)}
+.medal.on{background:color-mix(in srgb,var(--mc) 15%,var(--surface));border-color:color-mix(in srgb,var(--mc) 45%,var(--line))}
+.medal.on b{color:var(--mc)}
+.medal.on em{color:var(--mc)}
+#viewConq .section-head h2{color:var(--w6)}
+
+/* Evolução e Redação coloridas */
+.col .sg.a{background:var(--cc,var(--accent))}
+#viewEvo .chart .sg.a{background:var(--cc,var(--w3))}
+#viewEvo .chart .sg.e{background:color-mix(in srgb,var(--w0) 55%,var(--surface))}
+#viewEvo .sw-a{background:var(--w3)} #viewEvo .sw-e{background:color-mix(in srgb,var(--w0) 55%,var(--surface))}
+#viewEvo .evo-h{color:var(--w3)}
+#viewEvo .stats>div:nth-child(1),#viewRed .stats>div:nth-child(1){--sc:var(--w5)} #viewEvo .stats>div:nth-child(2){--sc:var(--w1)} #viewEvo .stats>div:nth-child(3){--sc:var(--w3)} #viewEvo .stats>div:nth-child(4){--sc:var(--w6)}
+#viewEvo .stats>div{background:color-mix(in srgb,var(--sc) 11%,var(--surface));border-color:color-mix(in srgb,var(--sc) 30%,var(--line))}
+#viewEvo .stats>div b{color:var(--sc)}
+#viewEvo>section.cal:nth-of-type(7n+1),#viewEvo .duo .cal:nth-child(1){--ec:var(--w6)}
+#viewEvo>section.cal:nth-of-type(7n+2),#viewEvo .duo .cal:nth-child(2){--ec:var(--w0)}
+#viewEvo>section.cal:nth-of-type(7n+3){--ec:var(--w5)} #viewEvo>section.cal:nth-of-type(7n+4){--ec:var(--w1)}
+#viewEvo>section.cal:nth-of-type(7n+5){--ec:var(--w4)} #viewEvo>section.cal:nth-of-type(7n+6){--ec:var(--w3)} #viewEvo>section.cal:nth-of-type(7n+7){--ec:var(--w2)}
+#viewEvo .cal{border-color:color-mix(in srgb,var(--ec,var(--line)) 30%,var(--line));background:color-mix(in srgb,var(--ec,transparent) 5%,var(--surface))}
+#viewEvo .cal>.f-lbl,#viewEvo .cal .sec-h .f-lbl{color:var(--ec,var(--muted))}
+#viewEvo #formEvo{background:color-mix(in srgb,var(--w5) 8%,var(--surface));border-color:color-mix(in srgb,var(--w5) 30%,var(--line))}
+#viewEvo #formEvo>.f-lbl{color:var(--w5)}
+.hrow[class*=" c"] .htrack i,.hrow[class^="c"] .htrack i{background:var(--cf)}
+.hrow[class*=" c"] .hv b,.hrow[class^="c"] .hv b{color:var(--cf)}
+.rank .htrack.warm i{background:linear-gradient(90deg,var(--w2),var(--w1),var(--w0))}
+.rank li:nth-child(2) .rk{background:color-mix(in srgb,var(--sim) 30%,var(--surface))}
+.rank li:nth-child(3) .rk{background:color-mix(in srgb,var(--w2) 30%,var(--surface))}
+#viewEvo .tbl th{color:var(--w5)}
+/* Redação */
+#viewRed .hero{background:linear-gradient(120deg,color-mix(in srgb,var(--w1) 24%,var(--surface)),color-mix(in srgb,var(--w0) 18%,var(--surface)) 55%,color-mix(in srgb,var(--w2) 24%,var(--surface)))}
+#viewRed .fc-big{color:var(--w1)}
+#viewRed .hero-meta b{color:var(--w0)}
+#viewRed .tema-sug{background:color-mix(in srgb,var(--w2) 12%,var(--surface));border-color:color-mix(in srgb,var(--w2) 40%,var(--line))}
+#viewRed .tema-sug .f-lbl{color:var(--w1)}
+#viewRed .tema-sug .btn{background:var(--w1);color:#fff}
+#viewRed .section-head h2{color:var(--w1)}
+#viewRed .list .red-item:nth-child(7n+1){--rc:var(--w1)} #viewRed .list .red-item:nth-child(7n+2){--rc:var(--w5)} #viewRed .list .red-item:nth-child(7n+3){--rc:var(--w0)}
+#viewRed .list .red-item:nth-child(7n+4){--rc:var(--w3)} #viewRed .list .red-item:nth-child(7n+5){--rc:var(--w6)} #viewRed .list .red-item:nth-child(7n+6){--rc:var(--w4)} #viewRed .list .red-item:nth-child(7n+7){--rc:var(--w2)}
+.red-item{background:color-mix(in srgb,var(--rc,var(--w1)) 10%,var(--surface));border-color:color-mix(in srgb,var(--rc,var(--w1)) 35%,var(--line))}
+.red-item .ri-nota{color:var(--rc,var(--w1))}
+.red-item:hover{border-color:var(--rc,var(--w1))}
+#viewRed .chart .sg.a{background:var(--w1)}
+#viewRed .crit:nth-of-type(1){--kc:var(--w5)} #viewRed .crit:nth-of-type(2){--kc:var(--w3)} #viewRed .crit:nth-of-type(3){--kc:var(--w1)} #viewRed .crit:nth-of-type(4){--kc:var(--w6)} #viewRed .crit:nth-of-type(5){--kc:var(--w0)}
+#viewRed .crit input{accent-color:var(--kc)}
+#viewRed .crit output{color:var(--kc)}
+#viewRed .ri-nota.big{color:var(--w1)}
+#viewRed section.cal{background:color-mix(in srgb,var(--w1) 5%,var(--surface));border-color:color-mix(in srgb,var(--w1) 25%,var(--line))}
+#viewRed section.cal .f-lbl{color:var(--w1)}
+.contadores span:nth-child(1) b{color:var(--w5)} .contadores span:nth-child(2) b{color:var(--w6)} .contadores span:nth-child(3):not(.over) b{color:var(--w3)} .contadores span:nth-child(4) b{color:var(--w1)}
+.folha{border-color:color-mix(in srgb,var(--w1) 30%,var(--line))}
+.folha textarea{background-image:repeating-linear-gradient(to bottom,transparent 0 31px,color-mix(in srgb,var(--w5) 22%,var(--gl)) 31px 32px)}
+.cron{color:var(--w1)}
+
+/* Pomodoro colorido */
+#pomoSheet[data-modo="foco"],.pomo-fab[data-modo="foco"]{--pc:var(--w0);--pc2:var(--w1)}
+#pomoSheet[data-modo="curta"],.pomo-fab[data-modo="curta"]{--pc:var(--w3);--pc2:var(--w4)}
+#pomoSheet[data-modo="longa"],.pomo-fab[data-modo="longa"]{--pc:var(--w5);--pc2:var(--w6)}
+#pomoSheet{background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 14%,var(--surface)),var(--surface) 55%,color-mix(in srgb,var(--pc2) 10%,var(--surface)));border:1px solid color-mix(in srgb,var(--pc) 30%,var(--line))}
+#pomoSheet .c-eyebrow,#pomoSheet .f-lbl,#pomoSheet .f{color:var(--pc)}
+#pomoSheet .seg{background:color-mix(in srgb,var(--pc) 12%,var(--track))}
+#pomoSheet .seg input[value="foco"]:checked+span{color:var(--w0)}
+#pomoSheet .seg input[value="curta"]:checked+span{color:var(--w3)}
+#pomoSheet .seg input[value="longa"]:checked+span{color:var(--w5)}
+#pomoSheet .pm-ring .bg{stroke:color-mix(in srgb,var(--pc) 16%,var(--track))}
+#pomoSheet .pm-ring .fg{stroke:url(#pmGrad);stroke:var(--pc)}
+#pomoSheet .pm-t{color:var(--pc)}
+#pomoSheet .pm-m{color:var(--pc2)}
+#pomoSheet .pm-go{background:linear-gradient(90deg,var(--pc),var(--pc2));color:#fff;border:0}
+#pomoSheet .pm-aviso{color:var(--pc)}
+#pomoSheet .toms i{background:color-mix(in srgb,var(--pc) 14%,var(--track))}
+#pomoSheet .toms i.on:nth-child(4n+1){background:var(--w0)} #pomoSheet .toms i.on:nth-child(4n+2){background:var(--w1)}
+#pomoSheet .toms i.on:nth-child(4n+3){background:var(--w2)} #pomoSheet .toms i.on:nth-child(4n+4){background:var(--w3)}
+#pomoSheet .hv b{color:var(--pc)}
+#pomoSheet .pm-cfg label:nth-child(1){color:var(--w0)} #pomoSheet .pm-cfg label:nth-child(2){color:var(--w3)} #pomoSheet .pm-cfg label:nth-child(3){color:var(--w5)}
+#pomoSheet select,#pomoSheet input[type=number]{border-color:color-mix(in srgb,var(--pc) 30%,var(--line))}
+#pomoSheet .chk:checked{background:var(--pc);border-color:var(--pc)}
+.pomo-fab{background:linear-gradient(135deg,var(--pc,var(--w0)),var(--pc2,var(--w1)))}
+
+/* Ajustes para celular */
+.tab{min-width:0;padding:6px 2px}
+.tl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:600px){
+  .tab{font-size:clamp(9.5px,2.6vw,12px);letter-spacing:-.01em;gap:3px}
+  .tab svg{width:20px;height:20px}
+  .tabbar{padding-left:max(6px,env(safe-area-inset-left,0px));padding-right:max(6px,env(safe-area-inset-right,0px))}
+  .cad-panel{left:0;right:0;top:var(--vvt,0px);bottom:auto;width:100%;height:var(--vvh,100dvh);max-height:none;border-radius:0;border:0;z-index:90;box-shadow:none;padding-top:env(safe-area-inset-top,0px)}
+  .cad-form{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+  .cad-form input{font-size:16px}
+  body.chat-aberto{overflow:hidden}
+  body.chat-aberto .tabbar,body.chat-aberto .pomo-fab,body.chat-aberto .cad-fab,body.chat-aberto .cad-balao,body.chat-aberto .toast,
+  body.teclado .tabbar,body.teclado .pomo-fab,body.teclado .cad-fab,body.teclado .cad-balao,body.teclado .toast{display:none!important}
+}
+
+/* Copiloto */
+.cad-fab{width:58px;height:58px;border-radius:50%!important;border:0;color:#fff;
+  background:linear-gradient(135deg,var(--w5),var(--w6) 55%,var(--w0));box-shadow:0 8px 24px color-mix(in srgb,var(--w6) 40%,transparent)}
+.cad-fab:active{transform:scale(.95)}
+#cadFabSpr{display:grid;place-items:center;animation:voo 3.2s ease-in-out infinite}
+#cadFabSpr svg{width:28px;height:28px}
+@keyframes voo{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(1px,-3px) rotate(-6deg)}}
+.cad-badge{top:-4px;right:-4px}
+.cb-av{border-radius:50%!important;border:0;color:#fff;background:linear-gradient(135deg,var(--w5),var(--w6) 55%,var(--w0))}
+.cb-av svg{width:17px;height:17px}
+.cad-head .cb-av{width:38px;height:38px}
+.cad-head .cb-av svg{width:21px;height:21px}
+.cad-head{background:linear-gradient(120deg,color-mix(in srgb,var(--w5) 16%,var(--surface)),color-mix(in srgb,var(--w6) 14%,var(--surface)) 60%,color-mix(in srgb,var(--w0) 12%,var(--surface)));color:var(--ink)}
+.cad-head .x{color:var(--ink)}
+.cb.eu .cb-b{background:linear-gradient(135deg,var(--w5),var(--w6));color:#fff;border:0}
+.cb-btn:not(.ghosty){background:var(--w6);color:#fff}
+@media (prefers-reduced-motion: reduce){#cadFabSpr{animation:none}}
+
+#cadFabSpr svg{width:36px;height:26px}
+.cb-av svg{width:22px;height:16px}
+.cad-head .cb-av svg{width:27px;height:19px}
+
+#cadFabSpr svg{width:36px;height:25px}
+.cb-av svg{width:22px;height:16px}
+.cad-head .cb-av svg{width:27px;height:19px}
+
+/* Copiloto em tons quentes */
+.cad-fab,.cb-av{background:linear-gradient(135deg,#fbbf24,#f97316 50%,#ec4899)}
+.cad-fab{box-shadow:0 8px 24px color-mix(in srgb,#f97316 40%,transparent)}
+.cad-head{background:linear-gradient(120deg,color-mix(in srgb,#fbbf24 18%,var(--surface)),color-mix(in srgb,#f97316 14%,var(--surface)) 55%,color-mix(in srgb,#ec4899 14%,var(--surface)))}
+.cb.eu .cb-b{background:linear-gradient(135deg,#f97316,#ec4899)}
+.cb-btn:not(.ghosty){background:#f97316}
 </style>
 
 </head>
@@ -803,13 +1035,13 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <div class="app" id="viewConq" hidden style="max-width:760px"></div>
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
-<button class="cad-fab" id="cadFab" type="button" aria-label="Cadete Ari, seu assistente" aria-expanded="false" aria-controls="cadPanel"><span id="cadFabSpr"></span><span class="cad-badge" id="cadBadge" hidden></span></button>
+<button class="cad-fab" id="cadFab" type="button" aria-label="Copiloto, seu assistente de estudos" aria-expanded="false" aria-controls="cadPanel"><span id="cadFabSpr"></span><span class="cad-badge" id="cadBadge" hidden></span></button>
 <div class="cad-balao" id="cadBalao" role="status" hidden></div>
-<section class="cad-panel" id="cadPanel" aria-label="Conversa com o Cadete Ari" hidden>
-  <div class="cad-head"><span class="cb-av" id="cadHeadAv"></span><span><b>Cadete Ari</b><small>Seu assistente de estudos</small></span><button class="x c-close" type="button" data-cad="fechar" aria-label="Fechar conversa">×</button></div>
+<section class="cad-panel" id="cadPanel" aria-label="Conversa com o Copiloto" hidden>
+  <div class="cad-head"><span class="cb-av" id="cadHeadAv"></span><span><b>Copiloto</b><small>Seu assistente de estudos</small></span><button class="x c-close" type="button" data-cad="fechar" aria-label="Fechar conversa">×</button></div>
   <div class="cad-msgs" id="cadMsgs" aria-live="polite"></div>
   <div class="cad-chips" id="cadChips"></div>
-  <form class="cad-form" id="cadForm" autocomplete="off"><input id="cadInput" placeholder="Pergunte algo ao cadete…" aria-label="Mensagem para o cadete"><button class="btn sm" type="submit">Enviar</button></form>
+  <form class="cad-form" id="cadForm" autocomplete="off"><input id="cadInput" placeholder="Pergunte algo ao copiloto…" aria-label="Mensagem para o copiloto"><button class="btn sm" type="submit">Enviar</button></form>
 </section>
 <button class="pomo-fab" id="pomoFab" type="button" aria-label="Pomodoro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4M12 2v3"/></svg><span id="pomoFabTxt"></span></button>
 <div class="sheet-bg" id="ajModal" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Ajustes" id="ajSheet"></div></div>
@@ -818,15 +1050,15 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <nav class="tabbar" aria-label="Seções do app">
   <div class="tabbar-in">
     <button class="tab" type="button" data-tab="home" aria-current="page">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Estudos</button>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span class="tl">Estudos</span></button>
     <button class="tab" type="button" data-tab="flashcards">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="3" width="15" height="13" rx="2.5"/><path d="M3 7v11a3 3 0 0 0 3 3h11"/></svg>Flashcards</button>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="3" width="15" height="13" rx="2.5"/><path d="M3 7v11a3 3 0 0 0 3 3h11"/></svg><span class="tl">Flashcards</span></button>
     <button class="tab" type="button" data-tab="redacao">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Redação</button>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg><span class="tl">Redação</span></button>
     <button class="tab" type="button" data-tab="evolucao">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Evolução</button>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="tl">Evolução</span></button>
     <button class="tab" type="button" data-tab="conquistas">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2h8l-2 7h-4z"/><circle cx="12" cy="15" r="6"/><path d="M12 12.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/></svg>Conquistas</button>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2h8l-2 7h-4z"/><circle cx="12" cy="15" r="6"/><path d="M12 12.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/></svg><span class="tl">Conquistas</span></button>
   </div>
 </nav>
 
@@ -836,8 +1068,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <script>
 const KEY = "edital-em-dia-v2";
 /* ---------- Tema pixel: sprites originais ---------- */
-let pixelOn = true;
-try { const v = localStorage.getItem(KEY + ":tema"); if (v) pixelOn = v === "pixel"; } catch (e) {}
+let pixelOn = false;
 document.documentElement.classList.toggle("pixel", pixelOn);
 function sprite(rows, pal, px = 2, label = "") {
   const w = rows[0].length, h = rows.length;
@@ -1561,9 +1792,9 @@ function renderFlash() {
   D.innerHTML = S.materias.map(m => {
     const cs = S.cards.filter(c => c.deck === m.id);
     const d = cs.filter(isDue).length, n = cs.filter(c => !c.reps).length;
-    return `<div class="deck" data-deck="${m.id}">
+    return `<div class="deck c${corMat(m)}" data-deck="${m.id}">
       <div class="deck-top">
-        <span class="deck-name">${esc(m.nome)}</span>
+        <span class="deck-name"><i class="sw-dot"></i>${esc(m.nome)}</span>
         <button class="btn sm" type="button" data-fc="estudar" ${d ? "" : "disabled"}>Estudar</button>
       </div>
       <div class="counts">
@@ -1587,8 +1818,8 @@ function renderStudy() {
   const c = S.cards.find(x => x.id === study.queue[0]);
   el.innerHTML = `<div class="study">
     <div class="study-top"><button class="ghost" type="button" data-fc="sair">← Sair</button><span>${esc(nome)} · <b>${study.queue.length}</b> restantes</span></div>
-    <div class="flash">
-      <div class="lbl">Pergunta</div>
+    <div class="flash c${corMat(S.materias.find(m => m.id === c.deck))}">
+      <div class="lbl">${esc(S.materias.find(m => m.id === c.deck)?.nome || "Pergunta")}</div>
       <div class="q">${esc(c.frente)}</div>
       ${study.revealed ? `<hr><div class="lbl">Resposta</div><div class="a">${esc(c.verso)}</div>` : ""}
     </div>
@@ -1746,7 +1977,7 @@ function renderConq() {
     </div>
     <section class="cal week" aria-label="Últimos 7 dias">
       <span class="f-lbl">Últimos 7 dias</span>
-      <div class="week-row">${semana.map(s => `<div class="wk"><i class="lv${Math.min(3, s.v)}" title="${s.v} atividade(s)"></i><span>${["D","S","T","Q","Q","S","S"][new Date(s.d + "T12:00:00").getDay()]}</span></div>`).join("")}</div>
+      <div class="week-row">${semana.map(s => `<div class="wk" style="--wd:var(--w${new Date(s.d + "T12:00:00").getDay()})"><i class="lv${Math.min(3, s.v)}" title="${s.v} atividade(s)"></i><span>${["D","S","T","Q","Q","S","S"][new Date(s.d + "T12:00:00").getDay()]}</span></div>`).join("")}</div>
     </section>
     <div class="section-head"><h2>Medalhas</h2><span>${ganhas} de ${cs.length}</span></div>
     <div class="medals">${cs.map(c => `<div class="medal ${c.ok ? "on" : ""}">
@@ -1847,7 +2078,7 @@ function colChart(cols, { fmt = v => v, legend = "" } = {}) {
     <div class="plot">
       <i class="gl" style="bottom:100%"></i><i class="gl" style="bottom:50%"></i><i class="gl base" style="bottom:0"></i>
       ${cols.map(c => { const tot = c.segs.reduce((a, s) => a + s.v, 0);
-        return `<div class="col" data-tip="${esc(c.tip)}" tabindex="0" aria-label="${esc(c.tip)}">
+        return `<div class="col" data-tip="${esc(c.tip)}" tabindex="0" aria-label="${esc(c.tip)}"${c.cor ? ` style="--cc:${c.cor}"` : ""}>
           <div class="stack" style="height:${tot / max * 100}%">${c.segs.filter(s => s.v > 0).map(s => `<i class="sg ${s.cls}" style="flex:${s.v}"></i>`).join("")}</div>
         </div>`; }).join("")}
     </div>
@@ -1864,7 +2095,7 @@ function renderEvo() {
   // horas por dia, últimos 14 dias
   const d14 = [...Array(14)].map((_, k) => addDias(t, k - 13)).map(d => {
     const m = ses.filter(s => s.data === d).reduce((a, s) => a + s.min, 0);
-    return { lbl: k2(d), segs: [{ v: m / 60, cls: "a" }], tip: `${fmtData(d)}: ${m ? fmtTempo(m) : "sem estudo"}` };
+    return { lbl: k2(d), cor: `var(--w${new Date(d + "T12:00:00").getDay()})`, segs: [{ v: m / 60, cls: "a" }], tip: `${fmtData(d)}: ${m ? fmtTempo(m) : "sem estudo"}` };
   });
   // questões por semana, últimas 8 semanas (semana começa no domingo)
   const ini = addDias(t, -new Date(t + "T12:00:00").getDay());
@@ -2025,15 +2256,17 @@ function pomoUI() {
   const fab = $("pomoFab");
   fab.classList.toggle("on", P.rodando);
   fab.classList.toggle("pausa", P.modo !== "foco");
+  fab.dataset.modo = P.modo;
   $("pomoFabTxt").textContent = P.rodando || P.restante < total ? mmss(P.restante) : "";
   fab.setAttribute("aria-label", `Pomodoro${P.rodando ? `, ${PM[P.modo]}, ${mmss(P.restante)} restantes` : ""}`);
   const t = $("pmTempo"); if (!t) return;
   t.textContent = mmss(P.restante);
   $("pmRing").style.strokeDashoffset = (1 - frac) * 597;
-  document.title = P.rodando ? `${mmss(P.restante)} · ${PM[P.modo]}` : "Edital em Dia";
+  document.title = P.rodando ? `${mmss(P.restante)} · ${PM[P.modo]}` : "Copiloto";
 }
 function renderPomo() {
   const h = hojePomo(), el = $("pomoSheet");
+  el.dataset.modo = P.modo;
   if (!$("pomoModal").hidden) el.innerHTML = `
     <div class="c-head"><div class="c-eyebrow">Pomodoro</div><button class="x c-close" type="button" data-pm="fechar" aria-label="Fechar">×</button></div>
     <div class="seg tipo" role="radiogroup" aria-label="Etapa">${Object.entries(PM).map(([v, l]) => `<label><input type="radio" name="pmModo" value="${v}" ${P.modo === v ? "checked" : ""}><span>${l}</span></label>`).join("")}</div>
@@ -2124,7 +2357,7 @@ $("saudacao").addEventListener("change", e => { if (e.target.id === "nome") { S.
 function simuladosHTML() {
   const sims = [...(S.simulados || [])].sort((a, b) => a.data.localeCompare(b.data));
   const ult = sims.slice(-10);
-  const cols = ult.map(x => ({ lbl: fmtData(x.data), segs: [{ v: pct(x.a, x.q), cls: "a" }], tip: `${x.nome}: ${x.a} de ${x.q} (${pct(x.a, x.q)}%)` }));
+  const cols = ult.map((x, i) => ({ lbl: fmtData(x.data), cor: `var(--w${i % 7})`, segs: [{ v: pct(x.a, x.q), cls: "a" }], tip: `${x.nome}: ${x.a} de ${x.q} (${pct(x.a, x.q)}%)` }));
   const media = sims.length ? Math.round(sims.reduce((s, x) => s + pct(x.a, x.q), 0) / sims.length) : 0;
   return `
     <section class="cal" id="secSim"><div class="sec-h"><span class="f-lbl">Simulados</span>${sims.length ? `<span class="hint">${sims.length} feito${sims.length === 1 ? "" : "s"} · média de ${media}%</span>` : ""}</div>
@@ -2389,7 +2622,8 @@ $("agenda").addEventListener("click", e => {
   aviso(`<span><small>Plano reorganizado</small><b>${n} ${n === 1 ? "atividade foi" : "atividades foram"} para os próximos dias</b></span>`);
 });
 
-/* ---------- Assistente: Cadete Ari ---------- */
+/* ---------- Assistente: Copiloto ---------- */
+const AVIAO_SVG = `<svg viewBox="-2 0 34 24" aria-hidden="true"><path d="M1.8 10.4-1.6 12l3.4 1.6Z" fill="#fff3a8"/><path d="M5.2 9.6V3.4C5.2 2.6 5.8 2 6.6 2h.6l7.2 7.6Z M9 14.4v7.4c0 .7.5 1.2 1.2 1.2h.8l7.6-8.6Z" fill="#fff" fill-opacity=".6"/><path d="M5 9H24c4 0 7 2 7 3.5S28 15 24 15H5c-1.7 0-3-1.3-3-3s1.3-3 3-3Z" fill="#fff"/><rect x="20.6" y="10.6" width="5.4" height="2.2" rx="1.1" fill="#3b82f6"/><path d="M8 12h9" stroke="#ec4899" stroke-width="1.4" stroke-linecap="round"/></svg>`;
 const CADETE = [
   "................",
   ".....kkkkkk.....",
@@ -2472,7 +2706,7 @@ function responder(intent) {
       <span class="cb-acts"><button type="button" class="cb-btn" data-cact="pomo:${alvo.m.id}">Iniciar pomodoro</button><button type="button" class="cb-btn ghosty" data-cact="abrir:${alvo.t.id}">Abrir tópico</button></span>`;
   }
   if (intent === "motiva") return sorteia(MOTIVA);
-  if (intent === "dica") return `Dica do cadete: ${sorteia(DICAS)}`;
+  if (intent === "dica") return `Dica do copiloto: ${sorteia(DICAS)}`;
   if (intent === "status") {
     const n = numeros();
     let i = 0; while (i < PATENTES.length - 1 && n.xp >= PATENTES[i + 1][1]) i++;
@@ -2520,21 +2754,22 @@ function falar(intent, textoUser) {
 }
 function renderChat() {
   const el = $("cadMsgs"); if (!el) return;
-  el.innerHTML = chat.msgs.map(m => `<div class="cb ${m.de}">${m.de === "cad" ? `<span class="cb-av">${sprite(CADETE, PAL_CADETE, 2)}</span>` : ""}<div class="cb-b">${m.html}${m.chips ? `<span class="cb-acts">${CHIPS.map(([k, l]) => `<button type="button" class="cb-btn ghosty" data-cact="intent:${k}">${l}</button>`).join("")}</span>` : ""}</div></div>`).join("")
-    + (chat.digitando ? `<div class="cb cad"><span class="cb-av">${sprite(CADETE, PAL_CADETE, 2)}</span><div class="cb-b dig"><i></i><i></i><i></i></div></div>` : "");
+  el.innerHTML = chat.msgs.map(m => `<div class="cb ${m.de}">${m.de === "cad" ? `<span class="cb-av">${AVIAO_SVG}</span>` : ""}<div class="cb-b">${m.html}${m.chips ? `<span class="cb-acts">${CHIPS.map(([k, l]) => `<button type="button" class="cb-btn ghosty" data-cact="intent:${k}">${l}</button>`).join("")}</span>` : ""}</div></div>`).join("")
+    + (chat.digitando ? `<div class="cb cad"><span class="cb-av">${AVIAO_SVG}</span><div class="cb-b dig"><i></i><i></i><i></i></div></div>` : "");
   el.scrollTop = el.scrollHeight;
 }
 function abrirChat() {
+  document.body.classList.add("chat-aberto"); ajustarViewport();
   chat.aberto = true; $("cadPanel").hidden = false; $("cadBalao").hidden = true; $("cadFab").setAttribute("aria-expanded", "true");
   if (!chat.msgs.length) {
     const hr = new Date().getHours(), c = hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite";
-    chat.msgs.push({ de: "cad", html: `${c}, ${esc(S.nome || "Laís")}! Cadete Ari se apresentando. Em que posso ajudar?` });
+    chat.msgs.push({ de: "cad", html: `${c}, ${esc(S.nome || "Laís")}! Copiloto na escuta. Em que posso ajudar?` });
     falar("hoje");
   } else renderChat();
   $("cadChips").innerHTML = CHIPS.map(([k, l]) => `<button type="button" class="cb-chip" data-cact="intent:${k}">${l}</button>`).join("");
   setTimeout(() => $("cadInput").focus(), 50);
 }
-function fecharChat() { chat.aberto = false; $("cadPanel").hidden = true; $("cadFab").setAttribute("aria-expanded", "false"); $("cadFab").focus(); }
+function fecharChat() { document.body.classList.remove("chat-aberto"); chat.aberto = false; $("cadPanel").hidden = true; $("cadFab").setAttribute("aria-expanded", "false"); $("cadFab").focus(); }
 function atualizarCadete() {
   const n = pendHoje().length + (S.cards.some(c => c.due <= hoje()) ? 1 : 0);
   const b = $("cadBadge"); b.textContent = n; b.hidden = !n;
@@ -2560,16 +2795,7 @@ $("cadForm").addEventListener("submit", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && chat.aberto) fecharChat(); });
 $("cadBalao").addEventListener("click", abrirChat);
 
-// balão de boas-vindas ao abrir o app
-setTimeout(() => {
-  if (chat.aberto) return;
-  const n = pendHoje().length;
-  const r = window.__replan || 0;
-  $("cadBalao").innerHTML = (r ? `Reorganizei <b>${r}</b> ${r === 1 ? "atividade atrasada" : "atividades atrasadas"} para os próximos dias. ` : "")
-    + (n ? `Você tem <b>${n}</b> ${n === 1 ? "tarefa" : "tarefas"} hoje. Quer ver?` : sorteia(MOTIVA));
-  $("cadBalao").hidden = false;
-  setTimeout(() => { $("cadBalao").hidden = true; }, 9000);
-}, 1400);
+
 
 /* ---------- Modo reta final ---------- */
 S.reta ||= { modo: "auto", dias: 30, simDia: 6 };
@@ -2625,7 +2851,7 @@ async function montarBackup(comAnexos) {
   return pacote;
 }
 async function aplicarBackup(pacote) {
-  if (!pacote || pacote.app !== "edital-em-dia" || !pacote.dados?.materias) throw new Error("Este arquivo não é um backup do Edital em Dia.");
+  if (!pacote || pacote.app !== "edital-em-dia" || !pacote.dados?.materias) throw new Error("Este arquivo não é um backup do Copiloto.");
   for (const [id, a] of Object.entries(pacote.anexos || {})) {
     try { const bin = atob(a.b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); await IDB.put(id, new Blob([u], { type: a.tipo })); } catch (e) {}
   }
@@ -2673,7 +2899,7 @@ async function agendarNotificacoes() {
       const d = addDias(hoje(), k);
       itensDoDia(d).filter(i => i.hora && !i.feito && i.tipo !== "fc").forEach(i => {
         const at = new Date(`${d}T${i.hora}:00`);
-        if (at > new Date()) lista.push({ id: id++, title: `${TIPOS[i.tipo]}: ${i.t ? i.t.t : i.txt}`, body: i.m ? `${i.m.nome} · Cadete Ari: hora da missão!` : "Cadete Ari: hora da missão!", schedule: { at, allowWhileIdle: true } });
+        if (at > new Date()) lista.push({ id: id++, title: `${TIPOS[i.tipo]}: ${i.t ? i.t.t : i.txt}`, body: i.m ? `${i.m.nome} · Copiloto: hora da missão!` : "Copiloto: hora da missão!", schedule: { at, allowWhileIdle: true } });
       });
     }
     if (lista.length) await LN.schedule({ notifications: lista.slice(0, 60) });
@@ -2683,7 +2909,7 @@ async function notificarPomodoro(segundos, titulo) {
   if (!NATIVO || !CP.LocalNotifications) return;
   try {
     await CP.LocalNotifications.cancel({ notifications: [{ id: 900001 }] });
-    if (segundos > 0) await CP.LocalNotifications.schedule({ notifications: [{ id: 900001, title: titulo, body: "Cadete Ari: o tempo acabou!", schedule: { at: new Date(Date.now() + segundos * 1000), allowWhileIdle: true } }] });
+    if (segundos > 0) await CP.LocalNotifications.schedule({ notifications: [{ id: 900001, title: titulo, body: "Copiloto: o tempo acabou!", schedule: { at: new Date(Date.now() + segundos * 1000), allowWhileIdle: true } }] });
   } catch (e) {}
 }
 let notifTimer = null;
@@ -2709,8 +2935,6 @@ async function renderAjustes() {
   $("ajSheet").innerHTML = `
     <div class="c-head"><div class="c-eyebrow">Ajustes</div><button class="x c-close" type="button" data-aj="fechar" aria-label="Fechar">×</button></div>
 
-    <div class="c-sec"><span class="f-lbl">Visual</span>
-      <div class="seg" role="radiogroup" aria-label="Visual"><label><input type="radio" name="ajTema" value="pixel" ${pixelOn ? "checked" : ""}><span>Pixel</span></label><label><input type="radio" name="ajTema" value="classico" ${pixelOn ? "" : "checked"}><span>Clássico</span></label></div></div>
 
     <div class="c-sec"><span class="f-lbl">Modo reta final</span>
       <p class="aj-status ${retaAtiva() ? "on" : ""}">${retaAtiva() ? "Ativo agora." : S.reta.modo === "auto" ? (d == null ? "Defina a data da prova no quadro azul para o modo ligar sozinho." : d < 0 ? "A data da prova já passou." : `Liga sozinho quando faltarem ${S.reta.dias} dias (faltam ${d}).`) : "Desligado."}</p>
@@ -2719,7 +2943,7 @@ async function renderAjustes() {
         <label class="f" for="ajDias">Ligar quando faltarem (dias)<input type="number" id="ajDias" min="7" max="120" value="${S.reta.dias}"></label>
         <label class="f" for="ajSimDia">Dia dos simulados semanais<select id="ajSimDia">${W.map((w, i) => `<option value="${i}" ${S.reta.simDia === i ? "selected" : ""}>${w}</option>`).join("")}</select></label>
       </div>
-      <p class="note">Na reta final, a tela inicial mostra os tópicos para revisar antes da prova, o Cadete Ari prioriza revisões e simulados, e a reorganização automática coloca simulados antes de conteúdo novo.</p>
+      <p class="note">Na reta final, a tela inicial mostra os tópicos para revisar antes da prova, o Copiloto prioriza revisões e simulados, e a reorganização automática coloca simulados antes de conteúdo novo.</p>
     </div>
 
     ${typeof nuvemAjustes === "function" ? nuvemAjustes() : ""}
@@ -2762,7 +2986,7 @@ $("ajModal").addEventListener("click", async e => {
     try {
       const json = JSON.stringify(await montarBackup(true)), nome = `edital-em-dia-backup-${hoje()}.json`;
       const w = await CP.Filesystem.writeFile({ path: nome, data: json, directory: "CACHE", encoding: "utf8" });
-      await CP.Share.share({ title: "Backup do Edital em Dia", url: w.uri, dialogTitle: "Guardar backup em…" });
+      await CP.Share.share({ title: "Backup do Copiloto", url: w.uri, dialogTitle: "Guardar backup em…" });
       ajMsg = "Backup gerado com os anexos.";
     } catch (er) { ajMsg = "Não foi possível compartilhar. A cópia diária em Documentos/EditalEmDia continua ativa."; }
     return renderAjustes();
@@ -2789,6 +3013,20 @@ $("viewHome").addEventListener("click", e => {
   const op = e.target.closest(".reta [data-open]"); if (op) abrirCartao(op.dataset.open);
 });
 
+
+/* ---------- Celular: teclado e altura visível ---------- */
+function ajustarViewport() {
+  const vv = window.visualViewport, r = document.documentElement;
+  const h = vv ? vv.height : window.innerHeight, t = vv ? vv.offsetTop : 0;
+  r.style.setProperty("--vvh", h + "px"); r.style.setProperty("--vvt", t + "px");
+  document.body.classList.toggle("teclado", window.innerHeight - h > 140);
+  const m = $("cadMsgs"); if (m && chat.aberto) m.scrollTop = m.scrollHeight;
+}
+window.visualViewport?.addEventListener("resize", ajustarViewport);
+window.visualViewport?.addEventListener("scroll", ajustarViewport);
+window.addEventListener("resize", ajustarViewport);
+ajustarViewport();
+
 /* ---------- Abas ---------- */
 function mostrarAba() {
   const aba = ["#flashcards", "#redacao", "#evolucao", "#conquistas"].includes(location.hash) ? location.hash.slice(1) : "home";
@@ -2814,7 +3052,7 @@ if (S.cap.auto) {
   window.__replan = n;
 }
 save();
-$("cadFabSpr").innerHTML = cadeteSvg(3); $("cadHeadAv").innerHTML = sprite(CADETE, PAL_CADETE, 2);
+$("cadFabSpr").innerHTML = AVIAO_SVG; $("cadHeadAv").innerHTML = AVIAO_SVG;
 mostrarAba();
 </script>
 

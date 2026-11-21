@@ -1,4 +1,4 @@
-# Estudos (Edital em Dia): como gerar o APK
+# Copiloto: como gerar o APK
 
 Esta pasta é o projeto do app pronto para virar um APK de Android. Ele funciona sem internet: fontes, ícone e todo o código já estão aqui dentro.
 
@@ -24,7 +24,7 @@ O GitHub monta o APK na nuvem para você.
    - **Mac:** aperte Cmd + Shift + ponto.
 5. Clique em **Commit changes**.
 6. Vá na aba **Actions**. Vai aparecer "Gerar APK" rodando (bolinha amarela). Leva uns 5 a 8 minutos.
-7. Quando ficar verde, clique nele e, lá embaixo em **Artifacts**, baixe `estudos-apk`. Dentro do .zip está o `app-debug.apk`.
+7. Quando ficar verde, clique nele e, lá embaixo em **Artifacts**, baixe `copiloto-apk`. Dentro do .zip está o `app-debug.apk`.
 
 Se a pasta `.github` não subir, o passo 6 não acontece. Nesse caso, no repositório clique em **Add file → Create new file**, escreva o nome `.github/workflows/gerar-apk.yml`, cole o conteúdo do arquivo de mesmo nome desta pasta e salve.
 
@@ -71,8 +71,8 @@ Instalar o APK novo por cima mantém seus dados, desde que o `appId` em `capacit
 | Arquivo | Para que serve |
 |---|---|
 | `www/` | O app em si (página, fontes e biblioteca de arrastar) |
-| `assets/` | Ícone (avião pixel no céu) e tela de abertura |
-| `capacitor.config.json` | Nome (Estudos) e identificador do app |
+| `assets/` | Ícone (avião em degradê laranja, fixo, sem versão temática) e tela de abertura |
+| `capacitor.config.json` | Nome (Copiloto) e identificador do app |
 | `package.json` | Bibliotecas usadas (Capacitor 6 e plugins) |
 | `scripts/permissoes.js` | Adiciona as permissões de notificação e de salvar o backup |
 | `.github/workflows/gerar-apk.yml` | Receita que o GitHub usa para montar o APK |
