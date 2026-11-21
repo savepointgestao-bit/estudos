@@ -2712,10 +2712,10 @@ function responder(intent) {
     let i = 0; while (i < PATENTES.length - 1 && n.xp >= PATENTES[i + 1][1]) i++;
     const prox = PATENTES[i + 1];
     return `${retaAtiva() ? "<b>Modo reta final ativo.</b> " : ""}Relatório da missão:<ul class="cb-list">
-      <li><b>${n.g}%</b> do edital estudado (${n.ok} de ${n.tops.length} tópicos)</li>
-      <li><b>${n.seq.atual}</b> ${n.seq.atual === 1 ? "dia seguido" : "dias seguidos"} estudando</li>
-      ${n.q ? `<li><b>${n.acc}%</b> de acerto em ${n.q} questões</li>` : ""}
-      <li>Patente: <b>${PATENTES[i][0]}</b>${prox ? `, faltam ${prox[1] - n.xp} XP para ${prox[0]}` : ""}</li></ul>
+      <li><span><b>${n.g}%</b> do edital estudado (${n.ok} de ${n.tops.length} tópicos)</span></li>
+      <li><span><b>${n.seq.atual}</b> ${n.seq.atual === 1 ? "dia seguido" : "dias seguidos"} estudando</span></li>
+      ${n.q ? `<li><span><b>${n.acc}%</b> de acerto em ${n.q} questões</span></li>` : ""}
+      <li><span>Patente: <b>${PATENTES[i][0]}</b>${prox ? `, faltam ${prox[1] - n.xp} XP para ${prox[0]}` : ""}</span></li></ul>
       ${n.seq.atual >= 3 ? "Sequência bonita! Não deixa ela quebrar hoje." : "Estudar um pouquinho hoje já começa uma nova sequência."}`;
   }
   if (intent === "revisoes") {
