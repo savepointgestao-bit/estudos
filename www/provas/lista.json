@@ -1,0 +1,44 @@
+[
+ {
+  "id": "eaoap-2027-psc",
+  "arquivo": "provas/eaoap-2027-psc.json",
+  "titulo": "EAOAP 2027 · Psicologia",
+  "sub": "Versão A · 60 questões · 4h20 · com redação · 1 anulada"
+ },
+ {
+  "id": "eaoap-2026-psc",
+  "arquivo": "provas/eaoap-2026-psc.json",
+  "titulo": "EAOAP 2026 · Psicologia",
+  "sub": "Versão A · 60 questões · 4h20 · com redação"
+ },
+ {
+  "id": "eaoap-2023-psc",
+  "arquivo": "provas/eaoap-2023-psc.json",
+  "titulo": "EAOAP 2023 · Psicologia",
+  "sub": "Versão A · 60 questões · 4h20 · com redação · 5 anuladas"
+ },
+ {
+  "id": "eaoap-2022-psc",
+  "arquivo": "provas/eaoap-2022-psc.json",
+  "titulo": "EAOAP 2022 · Psicologia",
+  "sub": "Versão A · 60 questões · 4h20 · com redação · 1 anulada"
+ },
+ {
+  "id": "eaoap-2021-psc",
+  "arquivo": "provas/eaoap-2021-psc.json",
+  "titulo": "EAOAP 2021 · Psicologia",
+  "sub": "Versão A · 60 questões · 4h20 · com redação"
+ },
+ {
+  "id": "eaoap-2019-psc",
+  "arquivo": "provas/eaoap-2019-psc.json",
+  "titulo": "EAOAP 2019 · Psicologia",
+  "sub": "Versão A · 60 questões · 4h20 · com redação · 1 anulada"
+ },
+ {
+  "id": "eaoap-2018-psc",
+  "arquivo": "provas/eaoap-2018-psc.json",
+  "titulo": "EAOAP 2018 · Psicologia",
+  "sub": "Versão A · 60 questões · 4h20 · com redação"
+ }
+]
