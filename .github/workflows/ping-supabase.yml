@@ -1,12 +1,14 @@
 name: Ping do Supabase
 
-# O plano gratuito do Supabase pausa o projeto depois de cerca de 7 dias sem uso.
-# Este ping faz uma consulta leve a cada 2 dias para o projeto contar como ativo.
+# O plano gratuito do Supabase pausa o projeto depois de cerca de 7 dias com pouca atividade
+# no banco. A documentação fala em "algumas requisições por dia"; uma por semana ou por
+# poucos dias não basta. Por isso este ping roda 4 vezes por dia e faz 5 consultas leves
+# em cada execução.
 # Se o projeto já estiver pausado, a execução falha e o GitHub avisa por e-mail.
 
 on:
   schedule:
-    - cron: '23 9 */2 * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -27,18 +29,19 @@ jobs:
           echo "Projeto: $URL"
           # ler_estado com um token que não existe: roda uma consulta no banco,
           # não cria sessão e não conta como tentativa de PIN.
-          CODE=$(curl -sS -m 30 --retry 3 --retry-delay 10 --retry-all-errors \
-            -o resposta.json -w '%{http_code}' \
-            -X POST "$URL/rest/v1/rpc/ler_estado" \
-            -H "apikey: $KEY" -H "Content-Type: application/json" \
-            -d '{"p_token":"ping-de-atividade","p_app":"estudos"}')
-          echo "HTTP $CODE"
-          cat resposta.json; echo
-          if [ "$CODE" != "200" ]; then
-            echo "::error::O Supabase não respondeu como esperado. O projeto pode estar pausado: abra o painel do Supabase e clique em Restore project."
-            exit 1
-          fi
-          grep -q '"ok"' resposta.json || { echo "::error::Resposta inesperada do Supabase."; exit 1; }
+          for i in 1 2 3 4 5; do
+            CODE=$(curl -sS -m 30 --retry 3 --retry-delay 10 --retry-all-errors \
+              -o resposta.json -w '%{http_code}' \
+              -X POST "$URL/rest/v1/rpc/ler_estado" \
+              -H "apikey: $KEY" -H "Content-Type: application/json" \
+              -d "{\"p_token\":\"ping-de-atividade-$i-$RANDOM\",\"p_app\":\"estudos\"}")
+            echo "consulta $i: HTTP $CODE $(cat resposta.json)"
+            if [ "$CODE" != "200" ] || ! grep -q '"ok"' resposta.json; then
+              echo "::error::O Supabase não respondeu como esperado. O projeto pode estar pausado: abra o painel do Supabase e clique em Restore project."
+              exit 1
+            fi
+            sleep 4
+          done
 
       - name: Manter este ping ligado
         # O GitHub desliga workflows agendados de repositórios públicos depois de
