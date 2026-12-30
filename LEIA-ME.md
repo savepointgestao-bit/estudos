@@ -81,6 +81,10 @@ O APK gerado é de teste (debug), para uso pessoal. Ele não serve para publicar
 
 ---
 
+## Ping para o Supabase não pausar
+
+O plano gratuito do Supabase pausa o projeto depois de cerca de 7 dias sem uso. O arquivo `.github/workflows/ping-supabase.yml` faz uma consulta leve a cada 2 dias e mantém o projeto ativo. Se o projeto já estiver pausado, a execução falha e o GitHub avisa por e-mail: abra o painel do Supabase e clique em **Restore project**. Para testar na hora: aba Actions, "Ping do Supabase", Run workflow.
+
 ## Site no GitHub Pages
 
 O `index.html` da raiz só leva para `www/`, onde está o app de verdade. Com o Pages ligado em Settings > Pages > Deploy from a branch > `main` / `(root)`, o endereço é `https://SEU-USUARIO.github.io/estudos/`.
